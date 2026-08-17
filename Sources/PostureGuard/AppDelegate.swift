@@ -70,7 +70,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var showAngleItem: NSMenuItem!
     private var thresholdMenu: NSMenu!
     private var intervalMenu: NSMenu!
-    private var languageMenu: NSMenu!
     private var lowPowerItem: NSMenuItem!
     private var lastSample: PostureSample?
     /// Monitoring is currently held off because of Low Power Mode.
@@ -618,21 +617,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         lowPowerItem.target = self
         menu.addItem(lowPowerItem)
 
-        let languageItem = NSMenuItem(title: tr("语言 Language", "Language 语言"), action: nil, keyEquivalent: "")
-        languageMenu = NSMenu()
-        let languageOptions: [(String, AppLanguage)] = [
-            (tr("跟随系统", "System Default"), .system),
-            ("中文", .chinese),
-            ("English", .english),
-        ]
-        for (label, v) in languageOptions {
-            let i = NSMenuItem(title: label, action: #selector(setLanguage(_:)), keyEquivalent: "")
-            i.target = self
-            i.representedObject = v.rawValue
-            languageMenu.addItem(i)
-        }
-        languageItem.submenu = languageMenu
-        menu.addItem(languageItem)
         menu.addItem(.separator())
 
         let quit = NSMenuItem(title: tr("退出", "Quit"),
@@ -649,9 +633,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         for i in intervalMenu.items {
             i.state = (i.representedObject as? Double) == config.checkIntervalSec ? .on : .off
-        }
-        for i in languageMenu.items {
-            i.state = (i.representedObject as? String) == config.language.rawValue ? .on : .off
         }
         showAngleItem.state = config.showAngle ? .on : .off
         voiceItem.state = config.voice ? .on : .off
@@ -757,16 +738,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     // MARK: - Actions
-
-    @objc private func setLanguage(_ sender: NSMenuItem) {
-        guard let raw = sender.representedObject as? String,
-              let lang = AppLanguage(rawValue: raw) else { return }
-        config.language = lang
-        L10n.language = lang
-        applyConfig()
-        buildMenu() // recreate every item in the new language
-        if let s = lastSample { render(s) }
-    }
 
     @objc private func recalibrate() {
         monitor.recalibrate()

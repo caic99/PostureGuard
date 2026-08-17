@@ -23,7 +23,7 @@ struct Config {
     var voice = false
     /// Show the live deviation angle next to the menu bar emoji.
     var showAngle = false
-    /// UI language: follow the system, or force Chinese/English.
+    /// UI language: follows the system; force with --lang zh|en.
     var language: AppLanguage = .system
     /// Keep monitoring while the system is in Low Power Mode.
     /// Off by default: entering Low Power Mode suspends detection.
@@ -42,7 +42,6 @@ struct Config {
         if d.object(forKey: "checkIntervalSec") != nil { c.checkIntervalSec = d.double(forKey: "checkIntervalSec") }
         if d.bool(forKey: "voice") { c.voice = true }
         if d.bool(forKey: "showAngle") { c.showAngle = true }
-        if let s = d.string(forKey: "language"), let l = AppLanguage(rawValue: s) { c.language = l }
         if d.bool(forKey: "runInLowPower") { c.runInLowPower = true }
 
         var args = arguments.dropFirst().makeIterator()
@@ -95,7 +94,6 @@ struct Config {
         d.set(checkIntervalSec, forKey: "checkIntervalSec")
         d.set(voice, forKey: "voice")
         d.set(showAngle, forKey: "showAngle")
-        d.set(language.rawValue, forKey: "language")
         d.set(runInLowPower, forKey: "runInLowPower")
     }
 }

@@ -102,10 +102,10 @@ the live deviation (e.g. `🙇 -17°`).
 From the menu you can: recalibrate to your current posture, pause/resume,
 set the alert threshold (10/15/20/25°), set the check interval
 (realtime / 1 / 3 / 5 min), toggle the menu bar angle display, toggle voice
-alerts, opt into monitoring during Low Power Mode (off by default — entering
-Low Power Mode suspends detection, shown as `🪑🪫`, and it resumes
-automatically when the mode ends), and switch the UI language
-(system default / 中文 / English).
+alerts, and opt into monitoring during Low Power Mode (off by default —
+entering Low Power Mode suspends detection, shown as `🪑🪫`, and it resumes
+automatically when the mode ends). The UI language (中文/English) follows
+the system language; force it with `--lang zh|en`.
 
 Voice alerts use `AVSpeechSynthesizer` and automatically pick the
 highest-quality installed voice for the language — download a Premium voice
