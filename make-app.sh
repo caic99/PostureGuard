@@ -16,6 +16,8 @@ APP=build/PostureGuard.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
 cp .build/release/PostureGuard "$APP/Contents/MacOS/PostureGuard"
+mkdir -p "$APP/Contents/Resources"
+cp assets/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 
 cat > "$APP/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -23,6 +25,7 @@ cat > "$APP/Contents/Info.plist" <<EOF
 <plist version="1.0">
 <dict>
     <key>CFBundlePackageType</key>      <string>APPL</string>
+    <key>CFBundleIconFile</key>         <string>AppIcon</string>
     <key>CFBundleExecutable</key>       <string>PostureGuard</string>
     <key>CFBundleIdentifier</key>       <string>com.chucai.posture-guard</string>
     <key>CFBundleName</key>             <string>PostureGuard</string>

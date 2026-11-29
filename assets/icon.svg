@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect x="62" y="62" width="900" height="900" rx="205" fill="#fff" stroke="#dcdcdc" stroke-width="4"/>
+  <g fill="none" stroke="#111" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" transform="translate(512 512) scale(1.6) translate(-528 -517)">
+    <!-- front of the torso only -->
+    <path d="M436 738 C437 660 426 580 398 508"/>
+    <!-- head pitched down, dot eye -->
+    <circle cx="410" cy="400" r="104" fill="#fff"/>
+    <circle cx="410" cy="400" r="104"/>
+    <circle cx="472" cy="432" r="9" fill="#111" stroke="none"/>
+    <!-- laptop -->
+    <polyline points="495,630 694,630 743,457" stroke-width="20"/>
+  </g>
+</svg>
